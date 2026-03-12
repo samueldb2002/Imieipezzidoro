@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-cormorant: '';
+    --font-inter: '';
+  }
+
+  html {
+    background-color: #F9F7F4;
+    color: #2C2825;
+    font-feature-settings: "liga" 1, "kern" 1, "onum" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-ivory text-charcoal;
+  }
+
+  /* Refined focus states */
+  :focus-visible {
+    outline: 1.5px solid theme('colors.copper');
+    outline-offset: 3px;
+  }
+
+  /* Thin warm scrollbar */
+  ::-webkit-scrollbar {
+    width: 3px;
+    height: 3px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: theme('colors.mist');
+    border-radius: 0;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  /* Image user-select */
+  img {
+    @apply select-none;
+    -webkit-user-drag: none;
+  }
+
+  /* Selection color */
+  ::selection {
+    background-color: theme('colors.copper');
+    color: theme('colors.ivory');
+  }
+}
+
+@layer utilities {
+  .font-cormorant {
+    font-family: var(--font-cormorant), Georgia, 'Times New Roman', serif;
+  }
+  .font-inter {
+    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  }
+
+  /* Editorial text balance */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Hide scrollbar but keep scrolling */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
