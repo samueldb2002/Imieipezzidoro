@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -22,6 +22,7 @@ const PROJECT_LINKS = [
 export default function Header() {
   const [dropdownOpen, setDropdownOpen] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
+  const closeTimeout = useRef<ReturnType<typeof setTimeout> | null>(null)
   const [scrolled, setScrolled] = useState(false)
   const scrollDirection = useScrollDirection()
   const pathname = usePathname()
@@ -72,8 +73,13 @@ export default function Header() {
             {/* Projects dropdown */}
             <div
               className="relative"
-              onMouseEnter={() => setDropdownOpen(true)}
-              onMouseLeave={() => setDropdownOpen(false)}
+              onMouseEnter={() => {
+                if (closeTimeout.current) clearTimeout(closeTimeout.current)
+                setDropdownOpen(true)
+              }}
+              onMouseLeave={() => {
+                closeTimeout.current = setTimeout(() => setDropdownOpen(false), 150)
+              }}
             >
               <button
                 className={cn(
