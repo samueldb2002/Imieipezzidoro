@@ -6,7 +6,7 @@ import FeaturedProject from '@/components/home/FeaturedProject'
 import Divider from '@/components/ui/Divider'
 
 export const metadata: Metadata = {
-  title: 'Atelier — Interior Design & Architecture',
+  title: 'I miei pezzi d\'oro — Interior Design & Architecture',
 }
 
 export default function HomePage() {
