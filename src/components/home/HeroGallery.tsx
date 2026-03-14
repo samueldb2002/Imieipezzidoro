@@ -17,6 +17,25 @@ export default function HeroGallery({ projects }: HeroGalleryProps) {
 
   return (
     <section className="w-full pt-16" aria-label="Featured projects gallery">
+      {/* ── Wide row above grid ──────────────────────────────────── */}
+      {displayed[5] && (
+        <motion.div
+          variants={scaleReveal}
+          initial="hidden"
+          animate="visible"
+          className="hidden md:block mb-1.5"
+        >
+          <GalleryItem
+            project={displayed[5]}
+            imageSuffix="-h"
+            imageWidth={2400}
+            imageHeight={900}
+            sizes="100vw"
+            wideAspect
+          />
+        </motion.div>
+      )}
+
       {/* ── Desktop editorial grid ───────────────────────────────── */}
       <motion.div
         variants={staggerContainer}
@@ -88,26 +107,6 @@ export default function HeroGallery({ projects }: HeroGalleryProps) {
           />
         )}
       </motion.div>
-
-      {/* ── Wide row below grid ──────────────────────────────────── */}
-      {displayed[5] && (
-        <motion.div
-          variants={scaleReveal}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-100px' }}
-          className="hidden md:block mt-1.5"
-        >
-          <GalleryItem
-            project={displayed[5]}
-            imageSuffix="-h"
-            imageWidth={2400}
-            imageHeight={900}
-            sizes="100vw"
-            wideAspect
-          />
-        </motion.div>
-      )}
 
       {/* ── Mobile: vertical stack ───────────────────────────────── */}
       <div className="md:hidden space-y-1.5">
